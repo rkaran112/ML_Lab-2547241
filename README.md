@@ -1,10 +1,10 @@
 # ML_Lab-2547241
 
-Coursework repository of Jupyter/Colab notebooks for a Machine Learning lab course (student registration number 2547241), covering data cleaning/EDA, linear regression, and KNN classification.
+Coursework repository of Jupyter/Colab notebooks for a Machine Learning lab course (student registration number 2547241), covering data cleaning/EDA, linear regression, KNN classification, and an offline Generative AI system (Transformers, semantic search, RAG).
 
 ## What's here
 
-The repo contains three Colab notebooks (each has an "Open in Colab" badge and was authored/run in Google Colab):
+The repo contains four Colab notebooks (each has an "Open in Colab" badge and was authored/run in Google Colab):
 
 - **`ML_2547241_Lab1&2.ipynb`** — Lab 1 & 2: Data cleaning and exploratory analysis on two datasets, `city_day.csv` (daily air quality index by Indian city) and `crop_production.csv` (state-level crop production).
   - Task 1: initial data profiling (shape, dtypes, missing values, unique values) for both datasets.
@@ -30,9 +30,18 @@ The repo contains three Colab notebooks (each has an "Open in Colab" badge and w
   - A worked comparison between regression metrics (MAE/MSE/RMSE/R², from Lab 3) and classification metrics, plus a set of short-answer analytical questions (why KNN is "lazy", bias-variance tradeoff vs. K, why recall matters more than accuracy for cancer diagnosis, etc.).
   - A stability check re-running the final model across multiple random seeds.
 
+- **`ML_2547241_Lab8.ipynb`** — Lab 8: Offline Generative AI system with Hugging Face Transformers (all models run locally, no cloud LLM API).
+  - Environment setup and a model-loading verification table (GPT-2, DistilBERT, Qwen2.5-0.5B-Instruct, all-MiniLM-L6-v2).
+  - Text generation with GPT-2 plus a temperature experiment (greedy vs. T = 0.2/0.7/1.0/1.5, with distinct-1 and cross-sample-overlap diversity metrics).
+  - Sentiment analysis with DistilBERT (label + confidence per sentence).
+  - Conversational interface for the instruction-tuned Qwen2.5-0.5B-Instruct and a temperature comparison.
+  - Semantic retrieval over a 15-document knowledge base (`knowledge_base.json` / `knowledge_base.txt`), evaluated with Top-1/Top-3 accuracy against a TF-IDF baseline.
+  - Mini-RAG comparing answers with and without retrieval, a menu-driven app combining all modules, and an analysis/inference section.
+  - **`Lab8_Observation_Report.md`** — the 1–2 page observation report / inference write-up (fill the `[FILL]` markers from your own run).
+
 ## Tech stack
 
-Python, run in Google Colab / Jupyter notebooks. Libraries used (per the notebooks' imports): `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn` (`LinearRegression`, `KNeighborsClassifier`, `StandardScaler`, `PCA`, `train_test_split`, `cross_val_score`, `KFold`, and the `sklearn.metrics` / `sklearn.datasets` modules), and the standard library `pickle`.
+Python, run in Google Colab / Jupyter notebooks. Libraries used (per the notebooks' imports): `pandas`, `numpy`, `matplotlib`, `seaborn`, `scikit-learn` (`LinearRegression`, `KNeighborsClassifier`, `StandardScaler`, `PCA`, `train_test_split`, `cross_val_score`, `KFold`, and the `sklearn.metrics` / `sklearn.datasets` modules), and the standard library `pickle`. Lab 8 additionally uses `torch`, `transformers`, `sentence-transformers` and `accelerate`.
 
 ## Setup / running
 
@@ -44,7 +53,8 @@ A `requirements.txt` listing the libraries imported across the notebooks is incl
 ## Status
 
 Work in progress / coursework snapshot:
-- All three notebooks contain complete code — no stub functions or `TODO`/`FIXME` markers were found. Lab 3 and Lab 4 are fully executed with saved outputs throughout.
+- Lab 8 is written but **not yet executed**: it needs to be run once in Colab (it downloads ~2 GB of model weights from Hugging Face), so it has no saved outputs yet. Its code was checked end-to-end only with tiny stand-in models, not the real ones.
+- The Lab 1&2, 3 and 4 notebooks contain complete code — no stub functions or `TODO`/`FIXME` markers were found. Lab 3 and Lab 4 are fully executed with saved outputs throughout.
 - Lab 1&2 is mostly executed, but the Task 3 (state-name harmonization) and Task 8 (state-level merge/correlation heatmap) cells currently show no saved output: they haven't been re-run since the Jorapokhar city→state mapping fix, which changed which states are included in the merge. The Task 8 write-up's correlation numbers predate that fix and are flagged inline as indicative only until the notebook is re-run end-to-end.
 - The repo is also **not runnable standalone**: two of the three notebooks depend on external CSV files that aren't checked in, so reproducing the results elsewhere than the original Colab session requires supplying the missing data files yourself.
 - This is a lab-assignment repo (individual experiments with write-ups), not a packaged/deployable project — there's no shared library code, CLI, or app entry point.

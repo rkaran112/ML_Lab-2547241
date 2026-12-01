@@ -1,0 +1,45 @@
+[D01] Transformer Architecture
+The Transformer is a neural network architecture introduced in the 2017 paper 'Attention Is All You Need' by Vaswani et al. It replaces recurrence with self-attention, so every token can attend to every other token in the sequence and the computation can be parallelised across positions. Stacks of encoder and/or decoder blocks, each with multi-head attention and a feed-forward layer, form the basis of models such as BERT and GPT.
+
+[D02] GPT-2
+GPT-2 is a decoder-only Transformer language model released by OpenAI in 2019 and trained on the WebText corpus to predict the next token. The smallest public version has about 124 million parameters, and the largest has 1.5 billion. It was not instruction-tuned, so it simply continues a prompt rather than answering it.
+
+[D03] BERT and DistilBERT
+BERT is a bidirectional encoder model from Google (2018) pre-trained with masked language modelling. DistilBERT, created by Hugging Face using knowledge distillation, is about 40% smaller and 60% faster than BERT while keeping roughly 97% of its language-understanding performance. A DistilBERT model fine-tuned on the SST-2 dataset is commonly used for binary sentiment classification.
+
+[D04] Sentence Embeddings
+Sentence-BERT (Reimers and Gurevych, 2019) adapts BERT with a siamese network so that whole sentences are mapped to fixed-size dense vectors whose distances reflect meaning. The all-MiniLM-L6-v2 model produces 384-dimensional embeddings and runs quickly on a CPU. Sentences with similar meaning get nearby vectors even if they share no words.
+
+[D05] Cosine Similarity
+Cosine similarity measures the angle between two vectors: the dot product divided by the product of their lengths. Its value lies between -1 and 1, and for normalised embeddings it equals the plain dot product. It is the standard score for ranking documents against a query in semantic search.
+
+[D06] Sampling Temperature
+Temperature rescales the model's logits before the softmax when sampling the next token. Low temperatures (near 0) sharpen the distribution and make the output nearly deterministic, while high temperatures flatten it and produce more diverse but less coherent text. A temperature of 1 leaves the model's learned distribution unchanged.
+
+[D07] Retrieval-Augmented Generation
+Retrieval-Augmented Generation (Lewis et al., 2020) combines a retriever with a text generator: relevant passages are fetched from an external knowledge base and placed in the prompt so the model answers from them. This reduces hallucination and lets the knowledge be updated without retraining the model. Answer quality depends heavily on retrieval quality.
+
+[D08] Hallucination in Language Models
+Hallucination is when a language model produces fluent but false or unsupported statements. It happens because the model predicts likely text rather than checking facts, and it is worse for rare facts or private information not seen during training. Grounding answers in retrieved documents and instructing the model to say 'I don't know' are common mitigations.
+
+[D09] Instruction Tuning
+Instruction tuning fine-tunes a pre-trained language model on pairs of instructions and desired responses, often followed by preference-based alignment. It turns a plain text continuer into an assistant that follows requests. Qwen2.5-0.5B-Instruct is a small open model of this kind, with about half a billion parameters, that can run on a laptop CPU.
+
+[D10] Tokenization
+Language models read tokens, not words. GPT-2 uses byte-pair encoding (BPE) with a vocabulary of 50,257 tokens, splitting rare words into sub-word pieces. Context length is measured in tokens, and GPT-2 can attend to at most 1,024 of them.
+
+[D11] Trade-offs of Local Inference
+Running models locally keeps data private and works without an internet connection, but is limited by memory and compute. Small models need less RAM, and techniques such as half-precision weights and quantisation reduce memory further at some cost in accuracy. Generation speed on a CPU is typically far slower than on a GPU.
+
+[D12] Vector Search and Indexes
+A vector index stores document embeddings so that the nearest neighbours of a query vector can be found quickly. Exact search compares the query with every stored vector, while libraries such as FAISS use approximate indexes to scale to millions of documents. For a small knowledge base, a simple matrix multiplication is enough.
+
+[D13] Nimbus AI Lab - Opening Hours (fictional)
+The Nimbus AI Lab, a fictional lab invented for this exercise, is open from 9:00 AM to 6:00 PM, Monday to Saturday, and is closed on Sundays and public holidays. Students must carry their ID card to enter.
+
+[D14] Nimbus AI Lab - GPU Booking Rules (fictional)
+The Nimbus AI Lab GPU cluster has 8 nodes with 2 GPUs each. A student can book at most 4 consecutive hours per day through the Nimbus portal, and bookings that are unused after 30 minutes are cancelled automatically.
+
+[D15] Nimbus AI Lab - Staff and Events (fictional)
+The Nimbus AI Lab is headed by Dr. Zorin Vale. The annual Nimbus Project Showcase is held every March, and the best project receives the Nimbus Innovation Award worth 25,000 rupees.
+
