@@ -1,0 +1,58 @@
+groups:
+  - name: application_alerts
+    rules:
+      - alert: InstanceDown
+        expr: up{job="ml-inference-app"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance {{ $labels.instance }} is down"
+          description: "{{ $labels.job }} target {{ $labels.instance }} has been unreachable for more than 15 seconds."
+
+      - alert: HighErrorRate
+        expr: job:app_http_errors:ratio_rate1m{job="ml-inference-app"} > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate on {{ $labels.job }}"
+          description: "{{ $value | humanizePercentage }} of requests are failing (threshold 5%)."
+
+      - alert: HighRequestLatencyP95
+        expr: job:app_http_request_duration_seconds:p95_1m{job="ml-inference-app"} > 0.5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 latency above 500ms on {{ $labels.job }}"
+          description: "95th percentile latency is {{ $value | humanizeDuration }} (threshold 500ms)."
+
+      - alert: TrafficDropped
+        expr: job:app_http_requests:rate1m{job="ml-inference-app"} < 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Request rate dropped on {{ $labels.job }}"
+          description: "Only {{ $value | printf \"%.2f\" }} req/s are being served."
+
+  - name: host_alerts
+    rules:
+      - alert: HighCPUUsage
+        expr: 100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[1m])) * 100) > 80
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU above 80% on {{ $labels.instance }}"
+          description: "CPU usage is {{ $value | printf \"%.1f\" }}%."
+
+      - alert: HighMemoryUsage
+        expr: (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100 > 90
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Memory above 90% on {{ $labels.instance }}"
+          description: "Memory usage is {{ $value | printf \"%.1f\" }}%."

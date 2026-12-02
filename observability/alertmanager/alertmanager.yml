@@ -1,0 +1,34 @@
+global:
+  resolve_timeout: 1m
+
+route:
+  receiver: default-webhook
+  group_by: [alertname, job]
+  group_wait: 5s          # wait to batch the first notification
+  group_interval: 15s     # wait before notifying about new alerts in a group
+  repeat_interval: 5m     # re-send still-firing alerts
+  routes:
+    - matchers: [severity="critical"]
+      receiver: critical-webhook
+      repeat_interval: 2m
+    - matchers: [severity="warning"]
+      receiver: warning-webhook
+
+receivers:
+  - name: default-webhook
+    webhook_configs:
+      - url: http://webhook:5001/alert/default
+  - name: critical-webhook
+    webhook_configs:
+      - url: http://webhook:5001/alert/critical
+        send_resolved: true
+  - name: warning-webhook
+    webhook_configs:
+      - url: http://webhook:5001/alert/warning
+        send_resolved: true
+
+inhibit_rules:
+  # If the app is down, suppress the symptom alerts for the same job.
+  - source_matchers: [alertname="InstanceDown"]
+    target_matchers: [alertname=~"HighErrorRate|HighRequestLatencyP95|TrafficDropped"]
+    equal: [job]

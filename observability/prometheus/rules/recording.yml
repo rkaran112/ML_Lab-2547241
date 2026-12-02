@@ -1,0 +1,17 @@
+groups:
+  - name: app_recording_rules
+    interval: 5s
+    rules:
+      - record: job:app_http_requests:rate1m
+        expr: sum by (job) (rate(app_http_requests_total[1m]))
+
+      - record: job:app_http_errors:ratio_rate1m
+        expr: |
+          sum by (job) (rate(app_http_requests_total{status=~"5.."}[1m]))
+          /
+          sum by (job) (rate(app_http_requests_total[1m]))
+
+      - record: job:app_http_request_duration_seconds:p95_1m
+        expr: |
+          histogram_quantile(0.95,
+            sum by (job, le) (rate(app_http_request_duration_seconds_bucket[1m])))
